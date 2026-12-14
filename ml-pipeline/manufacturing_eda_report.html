@@ -1,0 +1,218 @@
+
+<html>
+<head>
+<title>PlantPulse Manufacturing Telemetry — EDA Report</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 30px; background: #f8fafc; color: #0f172a; }
+  h1 { color: #1e293b; border-bottom: 2px solid #2563eb; padding-bottom: 8px; }
+  h2 { color: #334155; margin-top: 25px; }
+  table { border-collapse: collapse; width: 100%; background: white; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
+  th { background: #1e293b; color: white; }
+</style>
+</head>
+<body>
+  <h1>PlantPulse Manufacturing Telemetry — EDA & Preprocessing Report</h1>
+  <p><b>Total Records:</b> 1000 | <b>Production Lines:</b> 3 | <b>Overall Disruption Rate:</b> 10.20%</p>
+  
+  <h2>1. Sensor & Operational Feature Summary</h2>
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>temperature_c</th>
+      <th>vibration_mms</th>
+      <th>rpm</th>
+      <th>quality_defect_pct</th>
+      <th>material_stock_pct</th>
+      <th>operator_shortage</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>951.00</td>
+      <td>962.00</td>
+      <td>1000.00</td>
+      <td>1000.00</td>
+      <td>1000.00</td>
+      <td>1000.00</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>72.15</td>
+      <td>1.21</td>
+      <td>1348.61</td>
+      <td>1.24</td>
+      <td>54.64</td>
+      <td>0.14</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>7.85</td>
+      <td>0.41</td>
+      <td>101.76</td>
+      <td>1.29</td>
+      <td>25.68</td>
+      <td>0.35</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>45.32</td>
+      <td>-0.01</td>
+      <td>1055.00</td>
+      <td>0.00</td>
+      <td>10.00</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>67.11</td>
+      <td>0.93</td>
+      <td>1279.00</td>
+      <td>0.36</td>
+      <td>32.58</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>72.41</td>
+      <td>1.20</td>
+      <td>1342.00</td>
+      <td>0.84</td>
+      <td>55.20</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>77.50</td>
+      <td>1.49</td>
+      <td>1421.25</td>
+      <td>1.69</td>
+      <td>76.93</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>96.24</td>
+      <td>2.42</td>
+      <td>1710.00</td>
+      <td>10.48</td>
+      <td>99.90</td>
+      <td>1.00</td>
+    </tr>
+  </tbody>
+</table>
+  
+  <h2>2. Missing IoT Sensor Packet Diagnostics</h2>
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Missing_Readings</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>raw_timestamp</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>line_id</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>machine_id</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>temperature_c</th>
+      <td>49</td>
+    </tr>
+    <tr>
+      <th>vibration_mms</th>
+      <td>38</td>
+    </tr>
+    <tr>
+      <th>rpm</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>quality_defect_pct</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>material_stock_pct</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>operator_shortage</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>raw_issue_note</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>disruption_risk</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>timestamp</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>normalized_reason</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>line_risk_index</th>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+  
+  <h2>3. Disruption Frequency by Normalized Downtime Taxonomy</h2>
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Event_Count</th>
+      <th>Disruption_Rate</th>
+    </tr>
+    <tr>
+      <th>normalized_reason</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>MATERIAL_SHORTAGE</th>
+      <td>94</td>
+      <td>0.394</td>
+    </tr>
+    <tr>
+      <th>MECH_DEGRADATION</th>
+      <td>3</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <th>NOMINAL</th>
+      <td>605</td>
+      <td>0.053</td>
+    </tr>
+    <tr>
+      <th>QUALITY_DRIFT</th>
+      <td>57</td>
+      <td>0.316</td>
+    </tr>
+    <tr>
+      <th>WORKFORCE_GAP</th>
+      <td>241</td>
+      <td>0.062</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
