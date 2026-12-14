@@ -1,0 +1,274 @@
+[
+  {
+    "id": "ALT-101",
+    "lineId": "Line-A",
+    "machineId": "CNC-Mill-01",
+    "failureProbability": 0.17000000178813934,
+    "temperatureC": 91.5,
+    "vibrationMms": 2.65,
+    "rpm": 1480.0,
+    "qualityDefectPct": 1.4,
+    "materialStockPct": 68.0,
+    "operatorShortage": 0,
+    "orderPriorityWeight": 5,
+    "hourlyDowntimeCost": 4500.0,
+    "customerOrder": "ORD-8821 (AutoCorp VIP)",
+    "maintenanceNote": "Shift A operator noted faint metallic grinding near spindle bearing at 06:30.",
+    "shapDrivers": [
+      {
+        "feature": "Shift Staffing Deficit",
+        "rawValue": 0,
+        "shapImpact": -0.024
+      },
+      {
+        "feature": "Raw Material Buffer",
+        "rawValue": 68.0,
+        "shapImpact": -0.065
+      },
+      {
+        "feature": "Vibration Amplitude",
+        "rawValue": 2.65,
+        "shapImpact": -0.164
+      }
+    ],
+    "status": "OPEN"
+  },
+  {
+    "id": "ALT-102",
+    "lineId": "Line-B",
+    "machineId": "Conveyor-Drive-04",
+    "failureProbability": 0.40400001406669617,
+    "temperatureC": 74.0,
+    "vibrationMms": 1.3,
+    "rpm": 1320.0,
+    "qualityDefectPct": 0.9,
+    "materialStockPct": 11.5,
+    "operatorShortage": 0,
+    "orderPriorityWeight": 4,
+    "hourlyDowntimeCost": 3200.0,
+    "customerOrder": "ORD-8845 (AeroDynamics)",
+    "maintenanceNote": "Inbound pallet shipment delayed at loading bay due to supplier customs hold.",
+    "shapDrivers": [
+      {
+        "feature": "Raw Material Buffer",
+        "rawValue": 11.5,
+        "shapImpact": 1.862
+      },
+      {
+        "feature": "Quality Defect Rate",
+        "rawValue": 0.9,
+        "shapImpact": 0.112
+      },
+      {
+        "feature": "Shift Staffing Deficit",
+        "rawValue": 0,
+        "shapImpact": -0.038
+      }
+    ],
+    "status": "OPEN"
+  },
+  {
+    "id": "ALT-103",
+    "lineId": "Line-C",
+    "machineId": "Thermal-Curing-06",
+    "failureProbability": 0.13699999451637268,
+    "temperatureC": 88.2,
+    "vibrationMms": 1.95,
+    "rpm": 1490.0,
+    "qualityDefectPct": 2.1,
+    "materialStockPct": 42.0,
+    "operatorShortage": 1,
+    "orderPriorityWeight": 3,
+    "hourlyDowntimeCost": 2800.0,
+    "customerOrder": "ORD-8890 (MedTech Supplies)",
+    "maintenanceNote": "Two senior technicians absent on Night Shift; junior operator covering dual stations.",
+    "shapDrivers": [
+      {
+        "feature": "Shift Staffing Deficit",
+        "rawValue": 1,
+        "shapImpact": 0.055
+      },
+      {
+        "feature": "Spindle/Line RPM",
+        "rawValue": 1490,
+        "shapImpact": -0.161
+      },
+      {
+        "feature": "Quality Defect Rate",
+        "rawValue": 2.1,
+        "shapImpact": -0.209
+      }
+    ],
+    "status": "OPEN"
+  },
+  {
+    "id": "ALT-104",
+    "lineId": "Line-A",
+    "machineId": "Stamping-Press-02",
+    "failureProbability": 0.4959999918937683,
+    "temperatureC": 79.5,
+    "vibrationMms": 2.35,
+    "rpm": 1410.0,
+    "qualityDefectPct": 4.3,
+    "materialStockPct": 55.0,
+    "operatorShortage": 0,
+    "orderPriorityWeight": 2,
+    "hourlyDowntimeCost": 1800.0,
+    "customerOrder": "ORD-8902 (Standard Stock)",
+    "maintenanceNote": "QA inline scanner flagged micro-cracks and surface tolerance drift above 4%.",
+    "shapDrivers": [
+      {
+        "feature": "Spindle/Line RPM",
+        "rawValue": 1410,
+        "shapImpact": 0.665
+      },
+      {
+        "feature": "Quality Defect Rate",
+        "rawValue": 4.3,
+        "shapImpact": 0.164
+      },
+      {
+        "feature": "Shift Staffing Deficit",
+        "rawValue": 0,
+        "shapImpact": 0.039
+      }
+    ],
+    "status": "OPEN"
+  },
+  {
+    "id": "ALT-105",
+    "lineId": "Line-B",
+    "machineId": "Assembly-Arm-03",
+    "failureProbability": 0.02199999988079071,
+    "temperatureC": 70.1,
+    "vibrationMms": 1.05,
+    "rpm": 1290.0,
+    "qualityDefectPct": 0.6,
+    "materialStockPct": 82.0,
+    "operatorShortage": 0,
+    "orderPriorityWeight": 5,
+    "hourlyDowntimeCost": 4200.0,
+    "customerOrder": "ORD-8822 (AutoCorp VIP)",
+    "maintenanceNote": "Routine calibration passed; servo motors operating within nominal thermal range.",
+    "shapDrivers": [
+      {
+        "feature": "Shift Staffing Deficit",
+        "rawValue": 0,
+        "shapImpact": -0.054
+      },
+      {
+        "feature": "Bearing/Core Temperature",
+        "rawValue": 70.1,
+        "shapImpact": -0.226
+      },
+      {
+        "feature": "Vibration Amplitude",
+        "rawValue": 1.05,
+        "shapImpact": -0.345
+      }
+    ],
+    "status": "OPEN"
+  },
+  {
+    "id": "ALT-106",
+    "lineId": "Line-C",
+    "machineId": "Packaging-Unit-05",
+    "failureProbability": 0.8500000238418579,
+    "temperatureC": null,
+    "vibrationMms": 2.45,
+    "rpm": 1460.0,
+    "qualityDefectPct": 3.8,
+    "materialStockPct": 14.0,
+    "operatorShortage": 1,
+    "orderPriorityWeight": 4,
+    "hourlyDowntimeCost": 2500.0,
+    "customerOrder": "ORD-8911 (Global Retail)",
+    "maintenanceNote": "Temp sensor T-05 intermittent packet drop; wrapper film inventory critically low.",
+    "shapDrivers": [
+      {
+        "feature": "Raw Material Buffer",
+        "rawValue": 14.0,
+        "shapImpact": 1.5
+      },
+      {
+        "feature": "Spindle/Line RPM",
+        "rawValue": 1460,
+        "shapImpact": 0.426
+      },
+      {
+        "feature": "Bearing/Core Temperature",
+        "rawValue": "SENSOR_OFFLINE",
+        "shapImpact": 0.419
+      }
+    ],
+    "status": "OPEN"
+  },
+  {
+    "id": "ALT-107",
+    "lineId": "Line-A",
+    "machineId": "CNC-Mill-01",
+    "failureProbability": 0.027000000700354576,
+    "temperatureC": 71.2,
+    "vibrationMms": 1.15,
+    "rpm": 1310.0,
+    "qualityDefectPct": 0.8,
+    "materialStockPct": 76.0,
+    "operatorShortage": 0,
+    "orderPriorityWeight": 1,
+    "hourlyDowntimeCost": 1500.0,
+    "customerOrder": "ORD-8930 (Buffer Replenish)",
+    "maintenanceNote": "Coolant flushed during scheduled Sunday maintenance.",
+    "shapDrivers": [
+      {
+        "feature": "Shift Staffing Deficit",
+        "rawValue": 0,
+        "shapImpact": -0.052
+      },
+      {
+        "feature": "Bearing/Core Temperature",
+        "rawValue": 71.2,
+        "shapImpact": -0.121
+      },
+      {
+        "feature": "Vibration Amplitude",
+        "rawValue": 1.15,
+        "shapImpact": -0.518
+      }
+    ],
+    "status": "OPEN"
+  },
+  {
+    "id": "ALT-108",
+    "lineId": "Line-B",
+    "machineId": "Conveyor-Drive-04",
+    "failureProbability": 0.054999999701976776,
+    "temperatureC": 84.5,
+    "vibrationMms": 2.15,
+    "rpm": 1440.0,
+    "qualityDefectPct": 1.7,
+    "materialStockPct": 30.0,
+    "operatorShortage": 0,
+    "orderPriorityWeight": 3,
+    "hourlyDowntimeCost": 3100.0,
+    "customerOrder": "ORD-8877 (VoltMotors)",
+    "maintenanceNote": "Belt tension adjusted manually; motor housing warm to touch.",
+    "shapDrivers": [
+      {
+        "feature": "Shift Staffing Deficit",
+        "rawValue": 0,
+        "shapImpact": -0.032
+      },
+      {
+        "feature": "Spindle/Line RPM",
+        "rawValue": 1440,
+        "shapImpact": -0.065
+      },
+      {
+        "feature": "Quality Defect Rate",
+        "rawValue": 1.7,
+        "shapImpact": -0.106
+      }
+    ],
+    "status": "OPEN"
+  }
+]

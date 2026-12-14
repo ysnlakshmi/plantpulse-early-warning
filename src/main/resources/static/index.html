@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantPulse AI — Production Disruption Early Warning System</title>
+    <style>
+        :root {
+            --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc;
+            --muted: #94a3b8; --blue: #3b82f6; --red: #ef4444; --amber: #f59e0b; --green: #10b981;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+        .container { max-width: 1280px; margin: 0 auto; }
+        header {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+            background: var(--card); padding: 20px 24px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 24px;
+        }
+        .brand h1 { margin: 0; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+        .badge-live { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid var(--green); font-size: 11px; padding: 3px 10px; border-radius: 20px; }
+        .role-switcher { display: flex; gap: 8px; background: var(--bg); padding: 6px; border-radius: 10px; border: 1px solid var(--border); }
+        .role-btn {
+            background: transparent; border: none; color: var(--muted); padding: 8px 16px; border-radius: 8px;
+            cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.2s;
+        }
+        .role-btn.active { background: var(--blue); color: white; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+        .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+        .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+        .kpi-val { font-size: 28px; font-weight: 800; margin-top: 6px; }
+        .alert-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
+        .alert-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+            margin-bottom: 16px; border-left: 5px solid var(--green); transition: 0.2s;
+        }
+        .alert-card.CRITICAL { border-left-color: var(--red); }
+        .alert-card.HIGH { border-left-color: var(--amber); }
+        .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .sev-pill { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; }
+        .sev-pill.CRITICAL { background: rgba(239,68,68,0.2); color: #fca5a5; }
+        .sev-pill.HIGH { background: rgba(245,158,11,0.2); color: #fcd34d; }
+        .sev-pill.NOMINAL { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+        .metrics-row { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+        .metrics-row span b { color: var(--text); }
+        .shap-box { background: rgba(15,23,42,0.6); padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 12px; }
+        .shap-tag { display: inline-block; background: #334155; padding: 3px 8px; border-radius: 4px; margin: 4px 6px 0 0; }
+        .role-banner { background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3); padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; }
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        button.btn {
+            border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer; transition: 0.2s;
+        }
+        .btn-ai { background: var(--blue); color: white; }
+        .btn-sim { background: #0d9488; color: white; }
+        .btn-esc { background: #dc2626; color: white; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .copilot-panel {
+            background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+            position: sticky; top: 24px; height: fit-content;
+        }
+        .ai-output {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px;
+            min-height: 180px; font-size: 14px; line-height: 1.6; white-space: pre-line; margin-top: 12px;
+        }
+        @media (max-width: 900px) { .kpi-grid, .alert-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="brand">
+            <h1>🏭 PlantPulse AI <span class="badge-live">3-LAYER RISK ENGINE LIVE</span></h1>
+            <div style="color: var(--muted); font-size: 13px; margin-top: 4px;">XGBoost + SHAP Telemetry Scoring • Deterministic SLA Impact • Gemini Root-Cause Copilot</div>
+        </div>
+        <div class="role-switcher">
+            <button class="role-btn active" onclick="switchRole('MANAGER', this)">👔 Plant Manager</button>
+            <button class="role-btn" onclick="switchRole('SUPERVISOR', this)">👷 Line Supervisor</button>
+            <button class="role-btn" onclick="switchRole('MAINTENANCE', this)">🔧 Maintenance Lead</button>
+        </div>
+    </header>
+
+    <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Critical / High Alerts</div><div class="kpi-val" id="kpi-crit" style="color: var(--red);">-</div></div>
+        <div class="kpi-card"><div class="kpi-label">Hourly Financial Exposure</div><div class="kpi-val" id="kpi-exp" style="color: var(--amber);">-</div></div>
+        <div class="kpi-card"><div class="kpi-label">Highest Risk Asset</div><div class="kpi-val" id="kpi-top" style="font-size: 20px;">-</div></div>
+        <div class="kpi-card"><div class="kpi-label">Active Persona View</div><div class="kpi-val" id="kpi-role" style="font-size: 20px; color: var(--blue);">MANAGER</div></div>
+    </div>
+
+    <div class="alert-grid">
+        <div id="alerts-feed">Loading scored manufacturing events...</div>
+
+        <div class="copilot-panel">
+            <h3 style="margin-top: 0;">✨ Layer 3: Gemini Root-Cause Copilot</h3>
+            <p style="font-size: 13px; color: var(--muted);">Click <b>"AI Root Cause"</b> on any machine alert to synthesize SHAP telemetry drivers, operator shift logs, and SLA exposure into an executable action plan.</p>
+            <div id="copilot-target" style="font-size: 12px; font-weight: 700; color: var(--blue);">No alert selected yet</div>
+            <div class="ai-output" id="ai-output">Select an alert card on the left to run AI root-cause reasoning...</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentRole = 'MANAGER';
+
+    async function loadAlerts() {
+        const res = await fetch(`/api/alerts?role=${currentRole}`);
+        const alerts = await res.json();
+        renderDashboard(alerts);
+    }
+
+    function switchRole(role, btn) {
+        currentRole = role;
+        document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('kpi-role').innerText = role;
+        loadAlerts();
+    }
+
+    function renderDashboard(alerts) {
+        const critCount = alerts.filter(a => a.severityLevel === 'CRITICAL' || a.severityLevel === 'HIGH').length;
+        const totalExposure = alerts.reduce((sum, a) => sum + a.financialRiskExposure, 0);
+        document.getElementById('kpi-crit').innerText = `${critCount} / ${alerts.length}`;
+        document.getElementById('kpi-exp').innerText = `$${Math.round(totalExposure).toLocaleString()}/hr`;
+        document.getElementById('kpi-top').innerText = alerts.length ? `${alerts[0].machineId} (${alerts[0].lineId})` : 'None';
+
+        const feed = document.getElementById('alerts-feed');
+        feed.innerHTML = alerts.map(a => `
+            <div class="alert-card ${a.severityLevel}">
+                <div class="card-top">
+                    <div>
+                        <strong style="font-size: 16px;">${a.id} • ${a.machineId} (${a.lineId})</strong>
+                        <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">Order: ${a.customerOrder} • Status: <b>${a.status}</b></div>
+                    </div>
+                    <span class="sev-pill ${a.severityLevel}">${a.severityLevel} • Score ${Math.round(a.priorityScore).toLocaleString()}</span>
+                </div>
+
+                <div class="metrics-row">
+                    <span>Failure Prob: <b>${(a.failureProbability * 100).toFixed(1)}%</b></span>
+                    <span>Exposure: <b>$${Math.round(a.financialRiskExposure).toLocaleString()}/hr</b></span>
+                    <span>Temp: <b>${a.temperatureC !== null ? a.temperatureC + '°C' : 'OFFLINE'}</b></span>
+                    <span>Vib: <b>${a.vibrationMms !== null ? a.vibrationMms + ' mm/s' : 'OFFLINE'}</b></span>
+                    <span>RPM: <b>${a.rpm}</b></span>
+                </div>
+
+                <div class="shap-box">
+                    <div style="color: var(--muted); font-weight: 700;">Layer 1 SHAP Root-Cause Drivers:</div>
+                    ${(a.shapDrivers || []).map(d => `<span class="shap-tag">${d.feature}: <b>${d.rawValue}</b> (${d.shapImpact >= 0 ? '+' : ''}${d.shapImpact})</span>`).join('')}
+                </div>
+
+                <div class="role-banner">
+                    <div><b>${currentRole} LENS:</b> ${a.roleInsight}</div>
+                    <div style="margin-top: 4px; color: #93c5fd;"><b>Recommended Action:</b> ${a.recommendedAction}</div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-ai" onclick="analyzeAlert('${a.id}', '${a.machineId}')">✨ AI Root Cause</button>
+                    <button class="btn btn-sim" onclick="simulateMitigation('${a.id}')">⚡ Simulate Mitigation (-15% RPM + Buffer)</button>
+                    <button class="btn btn-esc" onclick="escalateAlert('${a.id}')" ${a.status !== 'OPEN' ? 'disabled' : ''}>
+                        ${a.status === 'OPEN' ? '🚨 Escalate Alert' : '✅ Escalated'}
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    async function analyzeAlert(id, machineId) {
+        document.getElementById('copilot-target').innerText = `Analyzing ${id} (${machineId}) via Gemini...`;
+        document.getElementById('ai-output').innerText = 'Synthesizing SHAP telemetry contributions, maintenance notes, and SLA impact...';
+        const res = await fetch(`/api/alerts/${id}/analyze?role=${currentRole}`, { method: 'POST' });
+        const data = await res.json();
+        document.getElementById('copilot-target').innerText = `Root-Cause Report: ${id} (${machineId})`;
+        document.getElementById('ai-output').innerText = data.analysis;
+    }
+
+    async function simulateMitigation(id) {
+        await fetch(`/api/alerts/${id}/simulate?rpmReductionPct=15&addBackupStaff=true&replenishStock=true`, { method: 'POST' });
+        loadAlerts();
+    }
+
+    async function escalateAlert(id) {
+        await fetch(`/api/alerts/${id}/escalate`, { method: 'POST' });
+        loadAlerts();
+    }
+
+    loadAlerts();
+</script>
+</body>
+</html>
